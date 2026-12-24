@@ -21,7 +21,9 @@ Ledgerly is a website that reads a bank statement and shows who you paid, ranked
 
 **Non-goals:** automatic categories, budgets, advice or chat, export, bank account linking, SMS reading, native mobile apps, currencies other than rupees, sign-in methods other than Google.
 
-Read `docs/PRD.md`, `docs/CONTRACT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md` and `PROJECT_STATUS.md` before any task.
+Read `PROJECT_STATUS.md` and the doc sections the task names.
+
+Plan in max 8 lines and wait for GO. A task's MAY EDIT list is my approval for those files, including shared ones.
 
 ## 3. Stack (do not add or replace without approval)
 

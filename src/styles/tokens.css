@@ -1,0 +1,77 @@
+/* Ledgerly design tokens: Kintsugi Ledger (Direction 1). Dark theme only.
+   The only file that may contain raw colour, font, radius or shadow values. */
+:root {
+  color-scheme: dark;
+
+  /* Colour: the 8 direction tokens */
+  --token-bg-canvas: #0b1325;
+  --token-bg-surface: #121d36;
+  --token-bg-subtle: #192746;
+  --token-text-primary: #f3f6f4;
+  --token-text-muted: #9fb0aa;
+  --token-data-celadon: #a9cdbe;
+  --token-status-warn: #e0a96d;
+  --token-accent-gold: #c9a24d;
+
+  /* Colour: additions the screens need */
+  --token-status-danger: #f29a8e;
+  --token-line-hairline: #2a3a5e;   /* decorative dividers only */
+  --token-line-control: #6f82a8;    /* input and button borders */
+  --token-text-on-accent: #0b1325;
+  --token-scrim: rgb(5 9 18 / 0.75);
+  --token-chart-1: #a9cdbe;
+  --token-chart-2: #6e9c8c;
+  --token-chart-3: #d5e8df;
+  --token-chart-4: #4f7468;
+  --token-chart-other: #9fb0aa;
+
+  /* Type. --font-fraunces and --font-plex are set by next/font in the root layout. */
+  --token-font-display: var(--font-fraunces, "Fraunces"), Georgia, serif;
+  --token-font-data: var(--font-plex, "IBM Plex Mono"), ui-monospace, Consolas, monospace;
+  --token-weight-regular: 400;
+  --token-weight-medium: 500;
+  --token-weight-semibold: 600;
+  --token-text-xs: 0.75rem;
+  --token-text-sm: 0.875rem;
+  --token-text-md: 1rem;
+  --token-text-lg: 1.25rem;
+  --token-text-xl: 1.5625rem;
+  --token-text-2xl: 2.4375rem;
+  --token-leading-tight: 1.15;
+  --token-leading-body: 1.5;
+
+  /* Spacing: 4px base */
+  --token-space-1: 0.25rem;
+  --token-space-2: 0.5rem;
+  --token-space-3: 0.75rem;
+  --token-space-4: 1rem;
+  --token-space-6: 1.5rem;
+  --token-space-8: 2rem;
+  --token-space-12: 3rem;
+  --token-target-min: 2.75rem;
+  --token-content-max: 72rem;
+
+  /* Shape and elevation */
+  --token-radius-none: 0;
+  --token-radius-control: 2px;
+  --token-border-width: 1px;
+  --token-seam-width: 3px;
+  --token-focus-width: 2px;
+  --token-shadow: none;
+
+  /* Motion */
+  --token-duration-fast: 120ms;
+  --token-duration-confirm: 180ms;
+  --token-duration-expand: 240ms;
+  --token-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --token-blur-swap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --token-duration-fast: 0ms;
+    --token-duration-confirm: 0ms;
+    --token-duration-expand: 0ms;
+    --token-blur-swap: 0px;
+  }
+}
