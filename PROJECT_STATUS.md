@@ -1,5 +1,5 @@
 # Project Status
-- **Done:** Moved PRD, CONTRACT, ARCHITECTURE, DESIGN into `docs/`; updated `AGENTS.md`; completed on-device reading spike (**GO**: `pdfjs-dist` + `@napi-rs/canvas` + `tesseract.js` + `zod` passed 3/3 synthetic layouts offline in <1s/file); implemented on-device statement → transactions → payees → total check pipeline (`src/lib/ai/**`), 1-hour upload cleanup Edge Function (`supabase/functions/cleanup-expired-uploads/index.ts`), and AI pipeline tests (`tests/ai/pipeline.test.ts`).
+- **Done:** Moved PRD, CONTRACT, ARCHITECTURE, DESIGN into `docs/`; updated `AGENTS.md`; completed on-device reading spike (**GO**: `pdfjs-dist` + `@napi-rs/canvas` + `tesseract.js` + `zod` passed 3/3 synthetic layouts offline in <1s/file); implemented on-device statement → transactions → payees → total check pipeline (`src/lib/ai/**`), 1-hour upload cleanup Edge Function (`supabase/functions/cleanup-expired-uploads/index.ts`), and AI pipeline tests (`tests/ai/pipeline.test.ts`); implemented all P0 API endpoints (`src/app/api/**`, `src/lib/db/**`) and endpoint/isolation tests (`tests/api/endpoints.test.ts`).
 - **Next:** Resolve doc conflicts before Day 2 implementation.
 - **Blocked:** Implementation blocked on resolving doc conflicts below.
 - **Decisions:** Privacy = **A: no outside AI** (statement files/contents never sent to external AI).
