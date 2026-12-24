@@ -75,3 +75,29 @@
     --token-blur-swap: 0px;
   }
 }
+
+:focus-visible {
+  outline: var(--token-focus-width) solid var(--token-accent-gold);
+  outline-offset: 2px;
+}
+
+@keyframes ledgerly-skeleton-pulse {
+  0%,
+  100% {
+    background-color: var(--token-bg-surface);
+  }
+  50% {
+    background-color: var(--token-bg-subtle);
+  }
+}
+
+.ledgerly-skeleton {
+  background-color: var(--token-bg-surface);
+  animation: ledgerly-skeleton-pulse 1.6s var(--token-ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledgerly-skeleton {
+    animation: none;
+  }
+}
