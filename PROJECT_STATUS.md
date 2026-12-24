@@ -1,6 +1,6 @@
 # Project Status
-- **Done:** Moved PRD, CONTRACT, ARCHITECTURE, DESIGN into `docs/`; updated `AGENTS.md`.
-- **Next:** Resolve doc conflicts and privacy-compliant (no outside AI) statement reading method.
+- **Done:** Moved PRD, CONTRACT, ARCHITECTURE, DESIGN into `docs/`; updated `AGENTS.md`; completed on-device reading spike (**GO**: `pdfjs-dist` + `@napi-rs/canvas` + `tesseract.js` + `zod` passed 3/3 synthetic layouts offline in <1s/file).
+- **Next:** Resolve doc conflicts before Day 2 implementation.
 - **Blocked:** Implementation blocked on resolving doc conflicts below.
 - **Decisions:** Privacy = **A: no outside AI** (statement files/contents never sent to external AI).
 ## Doc Conflicts (do not fix yet)

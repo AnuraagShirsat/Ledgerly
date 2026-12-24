@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# throwaway spike data (never commit statements or local OCR cache)
+spike-data/
+spike/.dist/
+eng.traineddata
