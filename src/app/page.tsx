@@ -1,13 +1,53 @@
-export default function HomePage() {
+import React from "react";
+import { AppShell } from "@/components/AppShell";
+import { LandingHero } from "@/components/LandingHero";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+
+interface HomePageProps {
+  searchParams: Promise<{ auth_error?: string; next?: string }>;
+}
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+  const isOAuthConfigured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+
+  let userEmail: string | null = null;
+  if (isOAuthConfigured) {
+    try {
+      const supabase = await createSupabaseServerClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      userEmail = user?.email ?? null;
+    } catch {
+      userEmail = null;
+    }
+  }
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-[72rem] flex-col justify-center px-4 py-12">
-      <h1 className="font-display text-2xl font-semibold text-ink">
-        Ledgerly
-      </h1>
-      <p className="mt-4 max-w-xl text-md text-muted">
-        See who your money actually went to, ranked from the most spent to the
-        least, under names you recognise.
-      </p>
-    </main>
+    <AppShell
+      userEmail={userEmail}
+      sessionExpired={Boolean(params.next && !userEmail)}
+      navLinks={
+        userEmail
+          ? [
+              { label: "Upload", href: "/upload" },
+              { label: "Payees", href: "/payees" },
+              { label: "Statements", href: "/statements" },
+            ]
+          : []
+      }
+    >
+      <LandingHero
+        isOAuthConfigured={isOAuthConfigured}
+        authError={params.auth_error ?? null}
+        userEmail={userEmail}
+      />
+    </AppShell>
   );
 }
