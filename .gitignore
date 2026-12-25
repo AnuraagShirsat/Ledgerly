@@ -45,3 +45,8 @@ next-env.d.ts
 spike-data/
 spike/.dist/
 eng.traineddata
+
+# playwright saved auth session (from one manual Google login)
+tests/e2e/.auth/
+
+.vercel
