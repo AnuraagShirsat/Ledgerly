@@ -44,7 +44,7 @@ Ledgerly reads bank statements (PDFs, phone photos, or screenshots) and shows wh
 
 ## Live link
 
-- **Status:** Not yet deployed to a public URL (local development only).
+- **Production:** https://ledgerly-peach-theta.vercel.app
 
 ## What data goes where
 

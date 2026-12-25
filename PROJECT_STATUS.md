@@ -1,13 +1,13 @@
 # Project Status
-- **Done:** Moved PRD, CONTRACT, ARCHITECTURE, DESIGN into `docs/`; updated `AGENTS.md`; completed on-device reading spike (**GO**: `pdfjs-dist` + `@napi-rs/canvas` + `tesseract.js` + `zod` passed 3/3 synthetic layouts offline in <1s/file); implemented on-device statement -> transactions -> payees -> total check pipeline (`src/lib/ai/**`), 1-hour upload cleanup Edge Function (`supabase/functions/cleanup-expired-uploads/index.ts`), and AI pipeline tests (`tests/ai/pipeline.test.ts`); implemented all P0 API endpoints (`src/app/api/**`, `src/lib/db/**`) and endpoint/isolation tests (`tests/api/endpoints.test.ts`); fixed `next.config.ts` (`serverExternalPackages`, `allowedDevOrigins`, removed `cacheComponents` conflict with `force-dynamic`); fixed `tests/e2e/home.spec.ts`; added git-ignored Playwright P0 smoke test (`tests/e2e/p0-flow.spec.ts`, `tests/e2e/save-auth.mjs`); audited UI states (loading/empty/error) and design tokens (`src/styles/tokens.css`); updated `README.md`.
+- **Done:** Moved PRD, CONTRACT, ARCHITECTURE, DESIGN into `docs/`; updated `AGENTS.md`; completed on-device reading spike (**GO**: `pdfjs-dist` + `@napi-rs/canvas` + `tesseract.js` + `zod` passed 3/3 synthetic layouts offline in <1s/file); implemented on-device statement -> transactions -> payees -> total check pipeline (`src/lib/ai/**`), 1-hour upload cleanup Edge Function (`supabase/functions/cleanup-expired-uploads/index.ts`), and AI pipeline tests (`tests/ai/pipeline.test.ts`); implemented all P0 API endpoints (`src/app/api/**`, `src/lib/db/**`) and endpoint/isolation tests (`tests/api/endpoints.test.ts`); fixed `next.config.ts` (`serverExternalPackages`, `allowedDevOrigins`, removed `cacheComponents` conflict with `force-dynamic`); fixed `pdfjs-dist` serverless worker loading (`src/lib/ai/extract.ts`) and Vercel background processing with Next.js `after()` (`src/app/api/statements/route.ts`, `src/lib/db/statements.ts`); deployed to `https://ledgerly-peach-theta.vercel.app`; added and ran git-ignored Playwright P0 smoke test (`tests/e2e/p0-flow.spec.ts`, `tests/e2e/save-auth.mjs`) end-to-end against the live site; audited UI states and design tokens; updated `README.md`.
 - **Checks (latest run):**
   - `npm run lint`: PASS
   - `npm run typecheck`: PASS
   - `npm test`: PASS (3 files, 20 tests)
-  - `npm run build`: PASS (Turbopack production build succeeded; all routes compiled)
-  - `npm run e2e`: PASS (`home.spec.ts` passed; `p0-flow.spec.ts` skipped until `tests/e2e/.auth/user.json` is captured via one manual Google login)
-- **Next:** Capture `tests/e2e/.auth/user.json` via `node tests/e2e/save-auth.mjs`, re-run `npm run e2e`, deploy to a public URL, and complete live-site PRD Section 12 verification (desktop + phone, 2-account isolation, 2nd-device alias, live storage deletion, new user flow).
-- **Blocked:** Live-site PRD Section 12 items require manual Google login session capture and public deployment.
+  - `npm run build`: PASS
+  - `E2E_BASE_URL="https://ledgerly-peach-theta.vercel.app" npm run e2e`: PASS (`2 passed`: `home.spec.ts` + `p0-flow.spec.ts` full upload -> review -> ranked list -> alias -> merge -> delete)
+- **Next:** Complete manual live-site checks in PRD Section 12 (phone browser test, 2-account isolation check on live site, 2nd-device alias check, Supabase Storage empty check, and unaided new-user test).
+- **Blocked:** None.
 - **Decisions:** Privacy = **A: no outside AI** (statement files/contents never sent to external AI).
 ## Doc Conflicts (do not fix yet)
 1. **Privacy / Outside AI:** PRD §3 bans outside AI; CONTRACT §3/§7 & ARCH §1-4 use Gemini/Groq (DESIGN §0#1, §10).

@@ -292,10 +292,14 @@ export async function processStatementPipeline(
       throw err;
     }
 
-    const errorCode =
+    const baseCode =
       err instanceof Error && "code" in err
         ? String((err as { code: unknown }).code)
         : "processing_failed";
+    const errorCode =
+      baseCode === "processing_failed" && err instanceof Error
+        ? `${baseCode}:${err.name}`
+        : baseCode;
     await deps.updateStatement(input.statementId, { status: "failed" });
     logger.error({ statementId: input.statementId, errorCode });
     throw err;

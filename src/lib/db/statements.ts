@@ -187,7 +187,10 @@ export async function createStatementWithFiles(
   supabase: SupabaseClient,
   adminSupabase: SupabaseClient,
   userId: string,
-  pages: UploadedStatementPage[]
+  pages: UploadedStatementPage[],
+  scheduleTask: (task: () => Promise<unknown>) => void = (task) => {
+    void task();
+  }
 ): Promise<{ statement_id: string; status: "processing" }> {
   const { data: statement, error: stmtErr } = await supabase
     .from("statements")
@@ -228,13 +231,15 @@ export async function createStatementWithFiles(
     .insert(fileRows);
   if (filesErr) throw filesErr;
 
-  // Fire-and-forget on-device pipeline; status updates are polled via GET /api/statements/:id
-  void processStatementPipeline(
-    { statementId, userId },
-    createSupabasePipelineDeps(adminSupabase)
-  ).catch(() => {
-    // Pipeline updates statement status and logs sanitized error metadata internally.
-  });
+  // Run on-device pipeline in background (via Next.js `after()` in API route so Vercel keeps lambda alive)
+  scheduleTask(() =>
+    processStatementPipeline(
+      { statementId, userId },
+      createSupabasePipelineDeps(adminSupabase)
+    ).catch(() => {
+      // Pipeline updates statement status and logs sanitized error metadata internally.
+    })
+  );
 
   return { statement_id: statementId, status: "processing" };
 }

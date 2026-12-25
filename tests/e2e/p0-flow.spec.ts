@@ -52,6 +52,7 @@ test.describe("P0 flow: upload -> review -> ranked list -> alias -> merge -> del
   test.use({ storageState: AUTH_FILE });
 
   test("completes full P0 workflow with a saved Google session", async ({ page }) => {
+    test.setTimeout(90_000);
     const pdfBuffer = buildMinimalPdf([
       "Account Statement",
       "01/12/2026 UPI-CHAIWALA-chai@okicici 120.00 Dr",
@@ -94,7 +95,7 @@ test.describe("P0 flow: upload -> review -> ranked list -> alias -> merge -> del
     await page.waitForURL(/\/payees\/.+/, { timeout: 15_000 });
 
     // 4. Alias
-    const aliasInput = page.locator("input[id^='alias-']").first();
+    const aliasInput = page.getByLabel("Display name (alias)");
     await aliasInput.fill("E2E Alias");
     await page.getByRole("button", { name: "Save alias" }).click();
     await expect(page.getByText(/Renamed to "E2E Alias"/i)).toBeVisible({ timeout: 10_000 });

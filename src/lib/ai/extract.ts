@@ -168,6 +168,11 @@ export async function readStatementPages(
     }
 
     const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
+    if (!(globalThis as { pdfjsWorker?: unknown }).pdfjsWorker) {
+      // @ts-expect-error -- pdfjs-dist/legacy/build/pdf.worker.mjs has no .d.ts declarations
+      const workerModule: unknown = await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
+      (globalThis as { pdfjsWorker?: unknown }).pdfjsWorker = workerModule;
+    }
     const loadingTask = pdfjsLib.getDocument({
       data: new Uint8Array(page.bytes),
       password: password ?? undefined,

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { DeleteAllStatementsRequestSchema } from "../../../types";
 import {
   jsonError,
@@ -88,7 +88,15 @@ export async function POST(request: Request) {
     auth.supabase,
     adminSupabase,
     auth.userId,
-    pages
+    pages,
+    (task) => {
+      try {
+        after(task);
+      } catch {
+        // Vitest invokes route handlers outside Next.js request scope.
+        void task();
+      }
+    }
   );
 
   return NextResponse.json(result, { status: 201 });
