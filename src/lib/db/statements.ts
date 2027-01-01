@@ -254,6 +254,7 @@ export async function submitStatementPassword(
   | { status: "ok" }
   | { status: "not_found" }
   | { status: "wrong_password" }
+  | { status: "failed" }
 > {
   const { data: statement, error: findErr } = await supabase
     .from("statements")
@@ -275,7 +276,8 @@ export async function submitStatementPassword(
     if (err instanceof WrongPasswordError) {
       return { status: "wrong_password" };
     }
-    throw err;
+    // Pipeline already marked the statement as "failed" and deleted uploaded files.
+    return { status: "failed" };
   }
 }
 

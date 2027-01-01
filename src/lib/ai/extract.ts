@@ -74,7 +74,7 @@ function parseDateToIso(raw: string): string | null {
     return null;
   }
 
-  const dMonY = trimmed.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{2,4})$/);
+  const dMonY = trimmed.match(/^(\d{1,2})[\s\-]([A-Za-z]{3})[\s\-](\d{2,4})$/);
   if (dMonY) {
     const day = Number(dMonY[1]);
     const month = MONTHS[dMonY[2].toLowerCase()];
@@ -252,7 +252,7 @@ function extractReferenceNumber(text: string): string | null {
 }
 
 const DATE_PREFIX_REGEX =
-  /^(\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}\s+[A-Za-z]{3}\s+\d{2,4})\s+(.+)$/;
+  /^(\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}[\s\-][A-Za-z]{3}[\s\-]\d{2,4})\s+(.+)$/;
 
 /**
  * Parses extracted page text into Zod-validated transactions + summary totals.
@@ -295,17 +295,22 @@ export function parseStatementText(
     const rest = dateMatch[2].trim();
     const isoDate = parseDateToIso(rawDate);
 
-    // Match trailing amount and optional Dr/Cr marker
-    const amountDirMatch = rest.match(
-      /^(.*?)\s+(-?(?:₹|INR|Rs\.?)?\s*[\d,]+(?:\.\d{1,2})?)\s*(Dr|Cr|DEBIT|CREDIT)?$/i
+    // Match trailing amount + optional running balance + optional Dr/Cr marker
+    const twoColMatch = rest.match(
+      /^(.*?)\s+(-?(?:₹|INR|Rs\.?)?\s*[\d,]+\.\d{1,2})\s+(-?(?:₹|INR|Rs\.?)?\s*[\d,]+\.\d{1,2})\s*\(?(Dr|Cr|DEBIT|CREDIT)?\)?$/i
     );
+    const amountDirMatch =
+      twoColMatch ??
+      rest.match(
+        /^(.*?)\s+(-?(?:₹|INR|Rs\.?)?\s*[\d,]+(?:\.\d{1,2})?)\s*\(?(Dr|Cr|DEBIT|CREDIT)?\)?$/i
+      );
     if (!amountDirMatch) {
       continue;
     }
 
     const descriptionRaw = amountDirMatch[1].trim();
     const parsedAmount = parseAmount(amountDirMatch[2]);
-    const dirToken = amountDirMatch[3]?.toLowerCase();
+    const dirToken = (twoColMatch ? twoColMatch[4] : amountDirMatch[3])?.toLowerCase();
 
     let isUncertain = false;
     const reasons: string[] = [];

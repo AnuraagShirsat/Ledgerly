@@ -38,6 +38,9 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (outcome.status === "wrong_password") {
     return jsonError("wrong_password", 422);
   }
+  if (outcome.status === "failed") {
+    return NextResponse.json({ status: "failed" }, { status: 200 });
+  }
 
   return NextResponse.json({ status: "processing" }, { status: 200 });
 }
